@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "autoproxy",
+  "version": "${version}",
+  "name": "AutoProxy",
+  "description": "A starter client mod for managing an authorized proxy connection.",
+  "authors": ["You"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.autoproxy.AutoProxyClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

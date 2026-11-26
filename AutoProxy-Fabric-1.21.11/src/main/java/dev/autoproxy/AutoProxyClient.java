@@ -1,0 +1,38 @@
+package dev.autoproxy;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import org.lwjgl.glfw.GLFW;
+
+public final class AutoProxyClient implements ClientModInitializer {
+    private static KeyBinding toggleKey;
+
+    @Override
+    public void onInitializeClient() {
+        toggleKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.autoproxy.toggle",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_P,
+                KeyBinding.Category.MISC
+        ));
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (toggleKey.wasPressed()) {
+                ProxySettings.setEnabled(!ProxySettings.isEnabled());
+                if (client.player != null) {
+                    client.player.sendMessage(
+                            net.minecraft.text.Text.literal(
+                                    "AutoProxy setting: " +
+                                    (ProxySettings.isEnabled() ? "ON" : "OFF") +
+                                    " (proxy routing is not connected in this starter build)"
+                            ),
+                            true
+                    );
+                }
+            }
+        });
+    }
+}
